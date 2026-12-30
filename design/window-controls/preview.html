@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taminas 古玉百宝嵌三控 · 0位移「打灯起莹」点亮交互</title>
+  <style>
+    :root {
+      --bg-deep: #001828;
+      --enamel-bar: linear-gradient(#3f89b0, #11608d 48%, #004f7c 51%, #006897);
+      --enamel-unfocused: linear-gradient(#6c8396, #496276);
+      --linen:
+        repeating-linear-gradient(90deg, #5e748610 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(#ffffff44 0 1px, transparent 1px 4px),
+        #dfe7ef;
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #e9f3f8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1050px 400px at 50% 0%, #074368 0%, transparent 72%),
+        var(--bg-deep);
+      padding: 26px 22px 64px;
+    }
+    .page { max-width: 1220px; margin: 0 auto; }
+
+    .hero {
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #1b4763;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 23px; color: #fff; }
+    .hero h1 span {
+      color: #f5eedf;
+      font-size: 15px;
+      font-weight: 500;
+      margin-left: 10px;
+    }
+    .hero p {
+      margin: 0;
+      color: #a6c5d8;
+      font-size: 13.5px;
+      max-width: 800px;
+    }
+
+    .stones-legend { display: flex; flex-wrap: wrap; gap: 9px; }
+    .stone-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #012338;
+      border: 1px solid #1c4c6b;
+      font-size: 12px;
+      color: #d6e7f2;
+    }
+    .stone-chip i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 1px 2px #ffffffaa, 0 0 6px currentColor;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: #02263d;
+      border: 1px solid #1e5172;
+      font-size: 13px;
+    }
+    .toolbar strong { color: #f5ebd6; }
+    .toolbar button {
+      font: inherit;
+      color: #e2eff7;
+      background: linear-gradient(#145175, #073856);
+      border: 1px solid #326e91;
+      border-radius: 6px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .toolbar button.on {
+      background: linear-gradient(#fff8ea, #dfd3bc);
+      color: #132635;
+      border-color: #fff;
+      font-weight: 600;
+    }
+    .toolbar .hint {
+      margin-left: auto;
+      color: #98bdd3;
+      font-size: 12.5px;
+    }
+
+    .boards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(530px, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 600px) {
+      .boards { grid-template-columns: 1fr; }
+    }
+
+    .board {
+      background: linear-gradient(180deg, #042f4b 0%, #012034 100%);
+      border: 1px solid #205273;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: inset 0 1px 0 #66a2c433, 0 8px 22px #0008;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .board-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #162a3a;
+      background: linear-gradient(#f7f1e5, #d6cab1);
+      margin-bottom: 5px;
+    }
+    .board h2 { margin: 0; font-size: 18px; color: #fff; }
+    .board-desc { margin: 4px 0 0; font-size: 12.5px; color: #a7c6d9; }
+
+    .render-frame {
+      margin: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid #194765;
+      background: #001523;
+      cursor: zoom-in;
+      position: relative;
+      min-height: 120px;
+    }
+    .render-frame img { display: block; width: 100%; height: auto; }
+    .render-frame figcaption {
+      position: absolute;
+      right: 8px;
+      bottom: 7px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #001829cc;
+      border: 1px solid #ffffff33;
+      color: #eef5f9;
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    /* 1:1 Simulated Window */
+    .sim-stage {
+      background: radial-gradient(ellipse at 20% 20%, #0d638e 0%, #003a59 70%, #00273e 100%);
+      border: 1px solid #021a2a;
+      border-radius: 10px;
+      padding: 18px 20px 14px 18px;
+      box-shadow: inset 0 2px 6px #00101caa;
+      position: relative;
+      min-height: 116px;
+    }
+    .taminas-win {
+      border: 1px solid #0c2638;
+      border-radius: 11px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px #00101cbd;
+      transition: transform 0.26s cubic-bezier(.2, .85, .25, 1), opacity 0.22s ease;
+      transform-origin: left center;
+    }
+    .taminas-win.is-closing {
+      transform: scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .taminas-win.is-minimizing {
+      transform: translateX(-28px) scale(0.18, 0.08);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .taminas-win.is-maximized {
+      border-radius: 6px;
+      box-shadow: 0 0 0 1.5px #57e8b466, 0 8px 20px #00101ce0;
+    }
+
+    .restore-toast {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #d6eaf6;
+    }
+    .restore-toast[hidden] { display: none; }
+    .restore-toast button {
+      font: inherit;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid #6ab2d6;
+      background: #0b4f75;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .win-bar {
+      height: 42px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--enamel-bar);
+      border-bottom: 1px solid #002b46;
+      box-shadow: inset 0 1px 0 #9ec6da, inset 0 -1px 0 #3484a7;
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 0 -1px 0 #002c47;
+      user-select: none;
+    }
+    body.force-unfocused .win-bar {
+      background: var(--enamel-unfocused);
+      box-shadow: inset 0 1px 0 #9db1c0, inset 0 -1px 0 #3c5264;
+    }
+    .win-title { font-size: 13.5px; color: #f1f8fc; }
+    .win-badge {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #d4ebf8;
+      background: #00284066;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .win-body {
+      background: var(--linen);
+      color: #253d52;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      border-top: 1px solid #ffffffaa;
+    }
+
+    /* ===================================================================
+       FLUSH-MOUNTED ANCIENT JADES: ZERO MOVEMENT, SUBSURFACE LIGHT ON CLICK!
+       (0px 位移！平嵌古玉打灯透玉 / 冰种起莹)
+       =================================================================== */
+    .jade-trio {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jade-btn {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      width: 13.5px;
+      height: 13.5px;
+      position: relative;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      /* Natural 3D Top-Lit Form & Shadow on #006699 Enamel (光从上方来：正常形体自带清晰立体投影) */
+      box-shadow:
+        0 0 0 0.6px #002b45aa,
+        0 1.4px 1.8px #001829cc,
+        0 0.5px 0 #002238;
+      transition: box-shadow 0.14s ease, filter 0.14s ease, opacity 0.16s ease;
+    }
+    .jade-btn::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+    }
+    .jade-btn:focus-visible {
+      outline: 2px solid #fff5e0;
+      outline-offset: 2px;
+    }
+
+    .jade-round .jade-btn,
+    .jade-round .jade-stone { border-radius: 50%; }
+    .jade-square .jade-btn,
+    .jade-square .jade-stone { border-radius: 3.2px; }
+
+    /* Normal Rest State: Vibrant, luminous natural jade with clear top-lit highlight & bottom 3D shading */
+    .jade-stone {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow:
+        inset 0 1.6px 1.5px #ffffffb8,   /* 清晰的顶部弧面受光高光 */
+        inset 0 -2px 2.4px #00000048;    /* 饱满立体的玉石底沿背光暗面 */
+      transition: background 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    /* 1. 鸡血石 (Normal: 鲜活醇正大红袍鸡血红，不再发黑发暗！) */
+    .jade-btn[data-stone="blood"] .jade-stone {
+      background:
+        radial-gradient(ellipse 80% 42% at 50% 24%, #ff938888 0%, transparent 65%),
+        radial-gradient(ellipse 85% 48% at 35% 46%, #f03a2f 0%, #cf241b 55%, transparent 82%),
+        linear-gradient(180deg, #e03a30 0%, #be2219 56%, #8c140e 100%);
+    }
+    /* 2. 羊脂白玉 (Normal: 洁净饱满凝脂暖白，顶部清亮脂光 + 底部立体温润阴影) */
+    .jade-btn[data-stone="mutton"] .jade-stone {
+      background:
+        radial-gradient(circle at 46% 24%, #ffffff 0%, transparent 56%),
+        linear-gradient(180deg, #fcfaf3 0%, #efe7d6 56%, #d2c4a8 100%);
+      box-shadow:
+        inset 0 1.6px 1.4px #ffffff,
+        inset 0 -2px 2.4px #7d6c4e59;
+    }
+    /* 3. 老坑正阳绿翠玉 (Normal: 明快饱满正阳翠绿，不再发墨黑！) */
+    .jade-btn[data-stone="emerald"] .jade-stone {
+      background:
+        radial-gradient(ellipse 80% 42% at 50% 24%, #8bf2c877 0%, transparent 65%),
+        radial-gradient(circle at 42% 45%, #30ba86 0%, transparent 65%),
+        linear-gradient(180deg, #32b886 0%, #1b8c62 56%, #0f6142 100%);
+    }
+
+    /* Subtle inner glyph (hidden at rest, wakes gently on trio hover, glows bright on click!) */
+    .glyph {
+      width: 8.5px;
+      height: 8.5px;
+      opacity: 0;
+      transition: opacity 0.12s ease, stroke 0.12s ease, filter 0.12s ease;
+    }
+    .jade-trio:hover .glyph,
+    body.force-hover .glyph {
+      opacity: 0.78;
+    }
+
+    /* Hover State: Wakes up water-translucency slightly (水头微润) */
+    .jade-btn:hover .jade-stone,
+    body.force-hover .jade-stone {
+      filter: brightness(1.09) saturate(1.08);
+      box-shadow:
+        inset 0 1.2px 1.6px #ffffff99,
+        inset 0 -1.5px 2.5px #ffffff33;
+    }
+
+    /* ===================================================================
+       CLICK / ACTIVE STATE: 打灯透玉 · 冰种起莹 (ZERO SINKING! LIGHTS UP FROM WITHIN!)
+       Just like Mac OS X Aqua internal caustic luminescence!
+       =================================================================== */
+    .jade-btn:active .glyph,
+    body.force-lit .glyph {
+      opacity: 1;
+      stroke: #ffffff !important;
+      filter: drop-shadow(0 0 1.5px #ffffffcc);
+    }
+
+    /* 鸡血石点击起莹：冰底大红袍通体透红光 */
+    .jade-btn[data-stone="blood"]:active,
+    body.force-lit .jade-btn[data-stone="blood"] {
+      box-shadow:
+        0 0 0 0.7px #ff8a7a99,
+        0 0 7px 1px #ff493888;
+    }
+    .jade-btn[data-stone="blood"]:active .jade-stone,
+    body.force-lit .jade-btn[data-stone="blood"] .jade-stone {
+      filter: none;
+      background:
+        /* Bottom-center Aqua/Jade subsurface caustic core! */
+        radial-gradient(circle at 50% 62%, #ff9b8f 0%, #ff4d3d 42%, #c92016 82%, #9c140c 100%);
+      box-shadow:
+        inset 0 1.2px 1.5px #ffffffdd,
+        inset 0 -1.5px 3px #ffb4a8cc;
+    }
+
+    /* 羊脂玉点击起莹：凝脂白玉打灯透出月白暖金髓光 */
+    .jade-btn[data-stone="mutton"]:active,
+    body.force-lit .jade-btn[data-stone="mutton"] {
+      box-shadow:
+        0 0 0 0.7px #ffffffcc,
+        0 0 7px 1px #fff3d688;
+    }
+    .jade-btn[data-stone="mutton"]:active .jade-stone,
+    body.force-lit .jade-btn[data-stone="mutton"] .jade-stone {
+      filter: none;
+      background:
+        radial-gradient(circle at 50% 58%, #ffffff 0%, #fffaf0 48%, #efe2c6 90%, #dfd0b0 100%);
+      box-shadow:
+        inset 0 1.2px 1.5px #ffffff,
+        inset 0 -1.5px 3px #fff6df;
+    }
+    .jade-btn[data-stone="mutton"]:active .glyph,
+    body.force-lit .jade-btn[data-stone="mutton"] .glyph {
+      stroke: #7a6440 !important;
+      filter: drop-shadow(0 0 1px #fff);
+    }
+
+    /* 老坑碧玉点击起莹：帝王阳绿冰种翡翠通透荧光 */
+    .jade-btn[data-stone="emerald"]:active,
+    body.force-lit .jade-btn[data-stone="emerald"] {
+      box-shadow:
+        0 0 0 0.7px #8affd4aa,
+        0 0 7px 1px #39e5a880;
+    }
+    .jade-btn[data-stone="emerald"]:active .jade-stone,
+    body.force-lit .jade-btn[data-stone="emerald"] .jade-stone {
+      filter: none;
+      background:
+        radial-gradient(circle at 50% 62%, #9effda 0%, #38dc9f 42%, #149668 82%, #0c6947 100%);
+      box-shadow:
+        inset 0 1.2px 1.5px #ffffffdd,
+        inset 0 -1.5px 3px #8cffd4bb;
+    }
+
+    /* Maximized state: gentle steady emerald inner glow */
+    .taminas-win.is-maximized .jade-btn[data-stone="emerald"] {
+      box-shadow: 0 0 0 0.8px #7bf0c488, 0 0 4px #38dc9f55;
+    }
+    .taminas-win.is-maximized .jade-btn[data-stone="emerald"] .jade-stone {
+      background:
+        radial-gradient(circle at 50% 60%, #6be8b9 0%, #20a678 52%, #106b4b 100%);
+    }
+
+    /* Unfocused window: quiet stone pebbles */
+    body.force-unfocused .jade-trio:not(:hover) {
+      filter: saturate(0.2) brightness(0.92);
+      opacity: 0.76;
+    }
+
+    /* ===================================================================
+       4x MACRO OPTICAL COMPARISON (常态原石 vs 点击打灯起莹 — 0位移纯光学对比)
+       =================================================================== */
+    .macro-compare {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .macro-pair {
+      background: #001828;
+      border: 1px solid #17435f;
+      border-radius: 10px;
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .pair-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pair-arrow {
+      color: #7ab0cf;
+      font-size: 13px;
+    }
+    .m-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: var(--enamel-bar);
+      border: 1px solid #002740;
+      display: grid;
+      place-items: center;
+    }
+    .m-gem {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+    }
+    .is-round .m-gem { border-radius: 50%; }
+    .is-square .m-gem { border-radius: 6.5px; }
+
+    /* Macro Rest (Vibrant Top-Lit 3D Form + Shadow) vs Macro Lit (Anomalous Self-Luminous Halo) */
+    .m-blood-rest {
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 22%, #ff9b9088 0%, transparent 62%),
+        radial-gradient(ellipse 85% 48% at 35% 46%, #f03a2f 0%, #cf241b 55%, transparent 82%),
+        linear-gradient(180deg, #e03a30 0%, #be2219 56%, #8c140e 100%);
+      box-shadow: 0 0 0 1px #002840aa, 0 3px 4px #001422cc, inset 0 3px 3px #ffffffbb, inset 0 -4px 5px #4d070477;
+    }
+    .m-blood-lit {
+      background: radial-gradient(circle at 50% 55%, #ffd0c9 0%, #ff5445 45%, #d62419 88%, #b31910 100%);
+      box-shadow: 0 0 0 1px #ffb0a6cc, 0 0 15px 3px #ff4f3ecc, inset 0 2px 4px #ffffff, inset 0 -2px 5px #ffc2b8;
+    }
+
+    .m-mutton-rest {
+      background:
+        radial-gradient(circle at 46% 22%, #ffffff 0%, transparent 55%),
+        linear-gradient(180deg, #fcfaf3 0%, #efe7d6 56%, #d2c4a8 100%);
+      box-shadow: 0 0 0 1px #002840aa, 0 3px 4px #001422cc, inset 0 3px 3px #ffffff, inset 0 -4px 5px #78664766;
+    }
+    .m-mutton-lit {
+      background: radial-gradient(circle at 50% 55%, #ffffff 0%, #fffdf7 52%, #f5e9ce 92%, #e6d7b8 100%);
+      box-shadow: 0 0 0 1px #ffffff, 0 0 15px 3px #fff4d8bb, inset 0 2px 4px #fff, inset 0 -2px 5px #fff8e6;
+    }
+
+    .m-emerald-rest {
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 22%, #98f7d077 0%, transparent 62%),
+        radial-gradient(circle at 42% 45%, #30ba86 0%, transparent 65%),
+        linear-gradient(180deg, #32b886 0%, #1b8c62 56%, #0f6142 100%);
+      box-shadow: 0 0 0 1px #002840aa, 0 3px 4px #001422cc, inset 0 3px 3px #ffffffbb, inset 0 -4px 5px #05332177;
+    }
+    .m-emerald-lit {
+      background: radial-gradient(circle at 50% 55%, #caffea 0%, #3ce8a9 45%, #16a371 88%, #0e7550 100%);
+      box-shadow: 0 0 0 1px #a6ffe0cc, 0 0 15px 3px #3ef0b0bb, inset 0 2px 4px #ffffff, inset 0 -2px 5px #9effd8;
+    }
+
+    .macro-pair strong { font-size: 12px; color: #f4ecda; }
+    .macro-pair span { font-size: 11px; color: #91b5ca; }
+
+    dialog#lightbox {
+      border: 1px solid #ffffff55;
+      border-radius: 12px;
+      padding: 0;
+      background: #001523;
+      max-width: min(94vw, 1360px);
+      box-shadow: 0 20px 50px #000c;
+    }
+    dialog#lightbox::backdrop { background: #000c15cc; }
+    dialog#lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 88vh;
+      cursor: zoom-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div>
+        <h1>Taminas 古玉三控 · 0位移「打灯起莹」版 <span>点击通透点亮 · 绝不下陷</span></h1>
+        <p>平嵌古玉不是电梯机械按钮——<b>点击时位置纹丝不动（0px 位移）</b>，而是像鉴赏古玉时<b>从玉底打入一束聚光（“打灯透玉 / 冰种起莹”）</b>，类似 Mac OS X Aqua 宝石内部透出的晶莹沁光！</p>
+      </div>
+      <div class="stones-legend">
+        <span class="stone-chip" style="color:#ff5444"><i style="background:radial-gradient(circle at 50% 60%,#ff9b8f,#c92016)"></i>鸡血石 · 起莹透红</span>
+        <span class="stone-chip" style="color:#fff2d6"><i style="background:radial-gradient(circle at 50% 60%,#fff,#e6d7b8)"></i>羊脂玉 · 凝脂透白</span>
+        <span class="stone-chip" style="color:#45e8ab"><i style="background:radial-gradient(circle at 50% 60%,#a3ffdd,#149668)"></i>老坑翠 · 冰种阳绿</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <strong>光学状态对比：</strong>
+      <button type="button" data-mode="normal" class="on">① 自然交互（直接点击/按住玉石看透光起莹）</button>
+      <button type="button" data-mode="hover">② 定格「悬停态：水头微润」</button>
+      <button type="button" data-mode="lit">③ 定格「点击瞬间：0位移 · 通体透光起莹！」</button>
+      <button type="button" id="toggleUnfocus">切换失焦素石态</button>
+      <span class="hint">按住下方任意一颗玉石：零下陷，内部瞬间打灯透亮</span>
+    </div>
+
+    <div class="boards">
+      <!-- ==================== 套装 A：无金边古玉 · 圆珠起莹版 ==================== -->
+      <article class="board is-round">
+        <div>
+          <span class="board-tag">套装 A · 圆形古玉戒面（0位移 · 打灯起莹）</span>
+          <h2>三古玉 · 圆珠版（常态原石 → 点击透光起莹）</h2>
+          <p class="board-desc">平时是沉静内敛的暗红鸡血石、柔润羊脂玉、深碧玉；点击刹那从玉髓中心迸出半透明沁光，水平轴线纹丝不动。</p>
+        </div>
+
+        <figure class="render-frame" data-zoom="./jade-round-glow.jpg">
+          <img src="./jade-round-glow.jpg" alt="无金边三古玉圆珠 常态与点击打灯起莹对比图" />
+          <figcaption>点击放大：圆珠版「沉静原石 vs 点击透光起莹」设计图</figcaption>
+        </figure>
+
+        <div class="sim-stage">
+          <div class="restore-toast" hidden>
+            <span data-msg>已触发</span>
+            <button type="button" data-reset>恢复窗口再试一次</button>
+          </div>
+          <div class="taminas-win">
+            <div class="win-bar">
+              <div class="jade-trio jade-round" role="group" aria-label="窗口控制">
+                <button type="button" class="jade-btn" data-stone="blood" data-act="close" title="关闭（鸡血石）" aria-label="关闭">
+                  <span class="jade-stone">
+                    <svg class="glyph" viewBox="0 0 12 12" fill="none" stroke="#3d0604" stroke-width="1.5" stroke-linecap="round">
+                      <path d="M3.7 3.7L8.3 8.3M8.3 3.7L3.7 8.3"/>
+                    </svg>
+                  </span>
+                </button>
+                <button type="button" class="jade-btn" data-stone="mutton" data-act="min" title="最小化（羊脂白玉）" aria-label="最小化">
+                  <span class="jade-stone">
+                    <svg class="glyph" viewBox="0 0 12 12" fill="none" stroke="#66553b" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M3.3 6H8.7"/>
+                    </svg>
+                  </span>
+                </button>
+                <button type="button" class="jade-btn" data-stone="emerald" data-act="max" title="最大化/还原（老坑翠玉）" aria-label="最大化">
+                  <span class="jade-stone">
+                    <svg class="glyph" viewBox="0 0 12 12" fill="none" stroke="#042b1d" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="mark-expand" d="M3.4 5.3V3.4H5.3 M8.6 6.7V8.6H6.7"/>
+                      <rect class="mark-restore" hidden x="3.5" y="3.5" width="5" height="5" rx="0.8"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <span class="win-title">存储池与阵列管理</span>
+              <span class="win-badge" data-badge>常态：沉静原石</span>
+            </div>
+            <div class="win-body">
+              <span>按住任意一颗玉珠试试：<b>完全不往下掉</b>，像 Mac OS X Aqua 宝石一样从心底亮起来</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="macro-compare">
+          <div class="macro-pair">
+            <div class="pair-row">
+              <div class="m-tile"><div class="m-gem m-blood-rest"></div></div>
+              <span class="pair-arrow">→</span>
+              <div class="m-tile"><div class="m-gem m-blood-lit"></div></div>
+            </div>
+            <strong>鸡血石（关闭）</strong>
+            <span>暗红冻底 → 大红袍透光</span>
+          </div>
+          <div class="macro-pair">
+            <div class="pair-row">
+              <div class="m-tile"><div class="m-gem m-mutton-rest"></div></div>
+              <span class="pair-arrow">→</span>
+              <div class="m-tile"><div class="m-gem m-mutton-lit"></div></div>
+            </div>
+            <strong>羊脂玉（最小化）</strong>
+            <span>温润凝脂 → 暖白玉髓光</span>
+          </div>
+          <div class="macro-pair">
+            <div class="pair-row">
+              <div class="m-tile"><div class="m-gem m-emerald-rest"></div></div>
+              <span class="pair-arrow">→</span>
+              <div class="m-tile"><div class="m-gem m-emerald-lit"></div></div>
+            </div>
+            <strong>老坑翠（最大化）</strong>
+            <span>深沉碧玉 → 冰种阳绿莹光</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 套装 B：无金边古玉 · 方印起莹版（已定稿采用） ==================== -->
+      <article class="board is-square" style="border-color:#57d6a6;box-shadow:inset 0 1px 0 #7ff5c855,0 8px 22px #0009">
+        <div>
+          <span class="board-tag" style="background:linear-gradient(#7ff0c3,#2ca87a);color:#042418">★ 已定稿采用 · 方案二（方形古玉印面 · 0位移起莹）</span>
+          <h2>三古玉 · 方印版（常态原石 → 点击透光起莹）</h2>
+          <p class="board-desc">温润倒角方章顶面平嵌于珐琅中，既避开 Apple 正圆轮廓，点击时整块方玉通体起莹透亮，干净利落。</p>
+        </div>
+
+        <figure class="render-frame" data-zoom="./jade-square-glow.jpg">
+          <img src="./jade-square-glow.jpg" alt="无金边三古玉方印 常态与点击打灯起莹对比图" />
+          <figcaption>点击放大：方印版「沉静原石 vs 点击透光起莹」设计图</figcaption>
+        </figure>
+
+        <div class="sim-stage">
+          <div class="restore-toast" hidden>
+            <span data-msg>已触发</span>
+            <button type="button" data-reset>恢复窗口再试一次</button>
+          </div>
+          <div class="taminas-win">
+            <div class="win-bar">
+              <div class="jade-trio jade-square" role="group" aria-label="窗口控制">
+                <button type="button" class="jade-btn" data-stone="blood" data-act="close" title="关闭（鸡血石方玉）" aria-label="关闭">
+                  <span class="jade-stone">
+                    <svg class="glyph" viewBox="0 0 12 12" fill="none" stroke="#3d0604" stroke-width="1.5" stroke-linecap="round">
+                      <path d="M3.7 3.7L8.3 8.3M8.3 3.7L3.7 8.3"/>
+                    </svg>
+                  </span>
+                </button>
+                <button type="button" class="jade-btn" data-stone="mutton" data-act="min" title="最小化（羊脂方玉）" aria-label="最小化">
+                  <span class="jade-stone">
+                    <svg class="glyph" viewBox="0 0 12 12" fill="none" stroke="#66553b" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M3.3 6H8.7"/>
+                    </svg>
+                  </span>
+                </button>
+                <button type="button" class="jade-btn" data-stone="emerald" data-act="max" title="最大化/还原（老坑翠方玉）" aria-label="最大化">
+                  <span class="jade-stone">
+                    <svg class="glyph" viewBox="0 0 12 12" fill="none" stroke="#042b1d" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="mark-expand" d="M3.4 5.3V3.4H5.3 M8.6 6.7V8.6H6.7"/>
+                      <rect class="mark-restore" hidden x="3.5" y="3.5" width="5" height="5" rx="0.8"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <span class="win-title">系统设置与设备状态</span>
+              <span class="win-badge" data-badge>常态：沉静原石</span>
+            </div>
+            <div class="win-body">
+              <span>顶栏可一键切换「③ 定格点击瞬间」，直接对比圆形与方形古玉打灯起莹的通透度</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="macro-compare">
+          <div class="macro-pair">
+            <div class="pair-row">
+              <div class="m-tile"><div class="m-gem m-blood-rest"></div></div>
+              <span class="pair-arrow">→</span>
+              <div class="m-tile"><div class="m-gem m-blood-lit"></div></div>
+            </div>
+            <strong>鸡血方玉（关闭）</strong>
+            <span>暗红冻底 → 大红袍透光</span>
+          </div>
+          <div class="macro-pair">
+            <div class="pair-row">
+              <div class="m-tile"><div class="m-gem m-mutton-rest"></div></div>
+              <span class="pair-arrow">→</span>
+              <div class="m-tile"><div class="m-gem m-mutton-lit"></div></div>
+            </div>
+            <strong>羊脂方玉（最小化）</strong>
+            <span>温润凝脂 → 暖白玉髓光</span>
+          </div>
+          <div class="macro-pair">
+            <div class="pair-row">
+              <div class="m-tile"><div class="m-gem m-emerald-rest"></div></div>
+              <span class="pair-arrow">→</span>
+              <div class="m-tile"><div class="m-gem m-emerald-lit"></div></div>
+            </div>
+            <strong>老坑翠方玉（最大化）</strong>
+            <span>深沉碧玉 → 冰种阳绿莹光</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <dialog id="lightbox"><img alt="古玉打灯起莹设计大图" /></dialog>
+
+  <script>
+    const modeBtns = document.querySelectorAll("[data-mode]");
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeBtns.forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        document.body.classList.remove("force-hover", "force-lit");
+        if (btn.dataset.mode === "hover") document.body.classList.add("force-hover");
+        if (btn.dataset.mode === "lit") document.body.classList.add("force-lit");
+      });
+    });
+
+    const unfocusBtn = document.getElementById("toggleUnfocus");
+    unfocusBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("force-unfocused");
+      unfocusBtn.classList.toggle("on", on);
+    });
+
+    document.querySelectorAll(".board").forEach((board) => {
+      const win = board.querySelector(".taminas-win");
+      const badge = board.querySelector("[data-badge]");
+      const toast = board.querySelector(".restore-toast");
+      const msg = board.querySelector("[data-msg]");
+      const resetBtn = board.querySelector("[data-reset]");
+      const expandMark = board.querySelector(".mark-expand");
+      const restoreMark = board.querySelector(".mark-restore");
+
+      board.querySelectorAll(".jade-btn").forEach((btn) => {
+        btn.addEventListener("pointerdown", () => {
+          badge.textContent = "点击瞬间：打灯透玉起莹！";
+        });
+        btn.addEventListener("pointerup", () => {
+          badge.textContent = win.classList.contains("is-maximized")
+            ? "已最大化（冰翠微莹）"
+            : "常态：沉静原石";
+        });
+        btn.addEventListener("pointerleave", () => {
+          badge.textContent = win.classList.contains("is-maximized")
+            ? "已最大化（冰翠微莹）"
+            : "常态：沉静原石";
+        });
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.act;
+          if (act === "close") {
+            win.classList.add("is-closing");
+            msg.textContent = "鸡血石透红起莹 → 窗口已关闭";
+            setTimeout(() => (toast.hidden = false), 220);
+          } else if (act === "min") {
+            win.classList.add("is-minimizing");
+            msg.textContent = "羊脂玉透白起莹 → 已收拢至左侧 Dock";
+            setTimeout(() => (toast.hidden = false), 240);
+          } else if (act === "max") {
+            const max = win.classList.toggle("is-maximized");
+            if (max) {
+              expandMark.setAttribute("hidden", "");
+              restoreMark.removeAttribute("hidden");
+              badge.textContent = "已最大化（冰翠微莹）";
+            } else {
+              restoreMark.setAttribute("hidden", "");
+              expandMark.removeAttribute("hidden");
+              badge.textContent = "常态：沉静原石";
+            }
+          }
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        toast.hidden = true;
+        win.classList.remove("is-closing", "is-minimizing");
+        badge.textContent = win.classList.contains("is-maximized")
+          ? "已最大化（冰翠微莹）"
+          : "常态：沉静原石";
+      });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = lb.querySelector("img");
+    document.querySelectorAll("[data-zoom]").forEach((fig) => {
+      fig.addEventListener("click", () => {
+        lbImg.src = fig.dataset.zoom;
+        lb.showModal();
+      });
+    });
+    lb.addEventListener("click", () => lb.close());
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="cut">
+      <rect x="4" y="4" width="56" height="56" rx="14.5"/>
+    </clipPath>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfbf5"/>
+      <stop offset="56%" stop-color="#eee6d4"/>
+      <stop offset="100%" stop-color="#cfc0a3"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c6a4b" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7c6a4b" stop-opacity=".34"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#cut)">
+    <rect x="4" y="4" width="56" height="56" fill="url(#base)"/>
+    <!-- 和田羊脂白玉凝脂云絮肌理 -->
+    <ellipse cx="25" cy="22" rx="22" ry="14" fill="#ffffff" opacity=".55" transform="rotate(-15 25 22)"/>
+    <ellipse cx="42" cy="43" rx="20" ry="12" fill="#d8cab0" opacity=".42" transform="rotate(-18 42 43)"/>
+    <path d="M9 43C20 38 30 31 44 26C50 24 55 20 59 17" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+    <!-- 顶光凝脂高光与底部温润体积暗面 -->
+    <path d="M7 22C13 9 22 6 32 6C42 6 51 9 57 22C49 15 41 13 32 13C23 13 15 15 7 22Z" fill="url(#gloss)"/>
+    <rect x="4" y="38" width="56" height="22" fill="url(#shade)"/>
+    <rect x="4.8" y="4.8" width="54.4" height="54.4" rx="13.8" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>
+  </g>
+</svg>

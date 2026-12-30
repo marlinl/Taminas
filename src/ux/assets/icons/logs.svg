@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <pattern id="fiber" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#67360f" opacity=".11" d="M1 1h3v1H1zM7 7h2v1H7zM0 11h1v1H0z"/>
+      <path fill="#fff" opacity=".19" d="M6 3h2v1H6zM3 8h2v1H3z"/>
+    </pattern>
+  </defs>
+  <g transform="matrix(.96 -.12 .115 .94 -7 15)">
+    <rect x="25" y="15" width="111" height="138" rx="10" fill="#8c4332"/>
+    <rect x="27" y="13" width="105" height="134" rx="7" fill="#cfb896"/>
+    <rect x="28" y="11" width="102" height="133" rx="6" fill="#fae2bd"/>
+    <rect x="41" y="136" width="85" height="1" rx="0" fill="#ceb393"/>
+    <rect x="41" y="139" width="82" height="1" rx="0" fill="#ceb393"/>
+    <rect x="41" y="142" width="79" height="1" rx="0" fill="#ceb393"/>
+    <rect x="22" y="5" width="111" height="130" rx="10" fill="#b75238"/>
+    <rect x="22" y="4" width="110" height="127" rx="10" fill="#d77850"/>
+    <rect x="22" y="4" width="110" height="127" rx="10" fill="url(#fiber)"/>
+    <path fill="#a44735" d="M42 4H34Q22 4 22 16V141Q24 133 35 133H42Z"/>
+    <rect x="45" y="4" width="3" height="127" rx="0" fill="#be6043"/>
+    <rect x="56" y="28" width="53" height="37" rx="4" fill="#ab4a32"/>
+    <rect x="58" y="28" width="49" height="33" rx="2" fill="#fff1cb"/>
+    <rect x="65" y="36" width="32" height="5" rx="1" fill="#a5563c"/>
+    <rect x="65" y="47" width="24" height="2" rx="1" fill="#cc9464"/>
+    <rect x="114" y="4" width="9" height="140" rx="2" fill="#723748"/>
+    <rect x="116" y="5" width="2" height="137" rx="1" fill="#9a5262"/>
+    <circle cx="34" cy="18" r="5" fill="#783626"/>
+    <rect x="13" y="14" width="24" height="9" rx="4" fill="#849cb0"/>
+    <rect x="13" y="13" width="24" height="6" rx="3" fill="#d2dee3"/>
+    <circle cx="34" cy="38" r="5" fill="#783626"/>
+    <rect x="13" y="34" width="24" height="9" rx="4" fill="#849cb0"/>
+    <rect x="13" y="33" width="24" height="6" rx="3" fill="#d2dee3"/>
+    <circle cx="34" cy="58" r="5" fill="#783626"/>
+    <rect x="13" y="54" width="24" height="9" rx="4" fill="#849cb0"/>
+    <rect x="13" y="53" width="24" height="6" rx="3" fill="#d2dee3"/>
+    <circle cx="34" cy="78" r="5" fill="#783626"/>
+    <rect x="13" y="74" width="24" height="9" rx="4" fill="#849cb0"/>
+    <rect x="13" y="73" width="24" height="6" rx="3" fill="#d2dee3"/>
+    <circle cx="34" cy="98" r="5" fill="#783626"/>
+    <rect x="13" y="94" width="24" height="9" rx="4" fill="#849cb0"/>
+    <rect x="13" y="93" width="24" height="6" rx="3" fill="#d2dee3"/>
+    <circle cx="34" cy="118" r="5" fill="#783626"/>
+    <rect x="13" y="114" width="24" height="9" rx="4" fill="#849cb0"/>
+    <rect x="13" y="113" width="24" height="6" rx="3" fill="#d2dee3"/>
+    <path fill="#f8b746" d="M80 135H97V160L88 153 80 160Z"/>
+    <rect x="56" y="104" width="4" height="5" rx="1" fill="#f5bd76"/>
+    <rect x="62" y="100" width="4" height="9" rx="1" fill="#f5bd76"/>
+    <rect x="68" y="102" width="4" height="7" rx="1" fill="#f5bd76"/>
+    <rect x="74" y="95" width="4" height="14" rx="1" fill="#f5bd76"/>
+    <rect x="80" y="98" width="4" height="11" rx="1" fill="#f5bd76"/>
+  </g>
+</svg>

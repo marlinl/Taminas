@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <g id="bolt">
+      <circle cx="0" cy="0" r="4" fill="#718698"/>
+      <circle cx="0" cy="0" r="3" fill="#dbe4ea"/>
+      <path fill="#526a7f" d="M-2 0l1-1.7h2L2 0 1 1.7h-2Z"/>
+    </g>
+  </defs>
+  <g transform="matrix(.93 .16 -.19 .84 37 4)">
+    <rect x="3" y="13" width="122" height="140" rx="10" fill="#526c83"/>
+    <rect x="2" y="8" width="122" height="140" rx="10" fill="#293e56"/>
+    <path fill="#7891a5" d="M3 139l4 12 9 2H116q10-1 9-11l-3-12Z"/>
+    <rect x="13" y="139" width="96" height="12" rx="2" fill="#243a50"/>
+    <rect x="20" y="143" width="47" height="7" rx="1" fill="#142b41"/>
+    <rect x="75" y="143" width="25" height="7" rx="1" fill="#142b41"/>
+    <rect x="22" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="25.1" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="28.2" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="31.3" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="34.4" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="37.5" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="40.6" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="43.7" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="46.8" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="49.900000000000006" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="53" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="56.1" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="59.2" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="62.300000000000004" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="77" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="80" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="83" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="86" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="89" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="92" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="95" y="146" width="1.8" height="4" rx="0" fill="#e6b467"/>
+    <rect x="0" y="0" width="122" height="140" rx="10" fill="#b9cbd9"/>
+    <path fill="#536c81" d="M9 27L29 8H90L114 28V112L101 129H19L8 117Z"/>
+    <path fill="#2d455b" d="M10 41Q11 19 47 9L86 10Q112 15 112 55V108L99 125H25Q12 125 12 110Z"/>
+    <circle cx="58" cy="57" r="50" fill="#7a9bb4"/>
+    <circle cx="58" cy="55" r="49" fill="#d6e6f1"/>
+    <circle cx="58" cy="55" r="47" fill="#98c4d9"/>
+    <circle cx="58" cy="55" r="44" fill="#a8cfe1"/>
+    <circle cx="58" cy="55" r="41.3" fill="#b5d7e6"/>
+    <circle cx="58" cy="55" r="38.6" fill="#badce8"/>
+    <circle cx="58" cy="55" r="35.9" fill="#b3d6e7"/>
+    <circle cx="58" cy="55" r="33.2" fill="#badae6"/>
+    <circle cx="58" cy="55" r="30.5" fill="#a8cfe1"/>
+    <circle cx="58" cy="55" r="27.799999999999997" fill="#b5d7e6"/>
+    <circle cx="58" cy="55" r="25.099999999999998" fill="#badce8"/>
+    <circle cx="58" cy="55" r="22.4" fill="#b3d6e7"/>
+    <circle cx="58" cy="55" r="19.7" fill="#badae6"/>
+    <circle cx="58" cy="55" r="19" fill="#e3edf2"/>
+    <circle cx="58" cy="55" r="16" fill="#637e93"/>
+    <circle cx="58" cy="55" r="13.5" fill="#aac1d0"/>
+    <circle cx="58" cy="55" r="8" fill="#435f79"/>
+    <circle cx="58" cy="55" r="5" fill="#d8e5ec"/>
+    <g transform="rotate(0 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(45 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(90 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(135 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(180 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(225 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(270 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <g transform="rotate(315 58 55)">
+      <circle cx="58" cy="44" r="1.45" fill="#466178"/>
+    </g>
+    <path fill="#d78c4b" d="M15 92L26 101V111H61L70 101 78 107 65 120H19Z"/>
+    <path fill="#f5c383" d="M18 99L23 103V115H62L70 106 73 109 64 118H18Z"/>
+    <path fill="#859aab" d="M70 107L79 97 99 91 108 105 94 125H72Z"/>
+    <path fill="#17344b" d="M89 107L68 82 78 57 85 54 83 79 102 94Z"/>
+    <path fill="#eef3f3" d="M84 105L69 80 77 56 82 56 80 77 100 94Z"/>
+    <path fill="#6e8497" d="M74 79L87 92 82 93Z"/>
+    <circle cx="91" cy="99" r="11" fill="#5c748c"/>
+    <circle cx="91" cy="98" r="8" fill="#c7d8e2"/>
+    <circle cx="91" cy="98" r="4" fill="#526e8c"/>
+    <rect x="77" y="51" width="6" height="9" rx="1" fill="#f0b362"/>
+    <use href="#bolt" x="9" y="10"/>
+    <use href="#bolt" x="112" y="10"/>
+    <use href="#bolt" x="9" y="130"/>
+    <use href="#bolt" x="112" y="130"/>
+    <rect x="25" y="131" width="20" height="5" rx="2" fill="#356175"/>
+    <rect x="28" y="132" width="13" height="3" rx="1" fill="#68edbb"/>
+  </g>
+</svg>

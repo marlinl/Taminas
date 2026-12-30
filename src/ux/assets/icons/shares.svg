@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <pattern id="fiber" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#67360f" opacity=".11" d="M1 1h3v1H1zM7 7h2v1H7zM0 11h1v1H0z"/>
+      <path fill="#fff" opacity=".19" d="M6 3h2v1H6zM3 8h2v1H3z"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-7 80 80)">
+    <path fill="#c97924" d="M16 131L9 36Q9 27 17 27H51L62 38H139Q147 38 147 47L143 131Q143 138 135 138H24Q16 138 16 131"/>
+    <path fill="#f1a63e" d="M9 36Q9 26 16 26H48Q52 26 56 31L63 37H139Q146 37 146 46L17 58Z"/>
+    <path fill="#fff0cc" d="M17 45H85L89 37H126V124H17Z"/>
+    <g transform="rotate(6 80 81)">
+      <rect x="25" y="29" width="106" height="92" rx="4" fill="#aceddf"/>
+      <rect x="25" y="35" width="109" height="88" rx="3" fill="#73babf"/>
+    </g>
+    <g transform="rotate(-5 75 80)">
+      <rect x="27" y="37" width="103" height="87" rx="2" fill="#ddd6c5"/>
+      <rect x="26" y="34" width="103" height="87" rx="2" fill="#fff9e8"/>
+      <rect x="33" y="41" width="30" height="5" rx="1" fill="#698caa"/>
+      <rect x="33" y="50" width="79" height="2" rx="1" fill="#c3cfcd"/>
+      <rect x="33" y="55" width="69" height="2" rx="1" fill="#c3cfcd"/>
+      <rect x="33" y="60" width="79" height="2" rx="1" fill="#c3cfcd"/>
+      <rect x="33" y="65" width="69" height="2" rx="1" fill="#c3cfcd"/>
+      <rect x="33" y="70" width="79" height="2" rx="1" fill="#c3cfcd"/>
+    </g>
+    <path fill="#ffdf93" d="M18 66L38 66Q43 66 48 60L53 55H151L145 131Q144 137 137 137H21Z"/>
+    <path fill="#ffc459" d="M20 68H65Q71 68 75 62L80 57H148Q154 57 153 64L145 131Q144 137 136 137H24Q17 137 17 131L13 76Q13 68 20 68Z"/>
+    <path fill="url(#fiber)" d="M20 68H67L80 57H151L144 132H20Z"/>
+    <path fill="#ebb045" d="M20 128H145L144 133Q143 137 137 137H23Q17 137 17 131V80Z"/>
+    <g transform="skewX(-5)">
+      <rect x="98" y="73" width="45" height="18" rx="3" fill="#d78f31"/>
+      <rect x="100" y="74" width="41" height="14" rx="2" fill="#fff3c9"/>
+      <rect x="105" y="78" width="29" height="2" rx="1" fill="#c69a62"/>
+      <rect x="105" y="82" width="19" height="2" rx="1" fill="#c69a62"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190">
+<defs>
+ <pattern id="vent" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#101929"/></pattern>
+ <g id="disk">
+ <rect width="24" height="92" rx="3" fill="#0a1220"/>
+ <rect x="2" y="2" width="20" height="87" rx="2" fill="#40516a"/>
+ <rect x="5" y="6" width="14" height="55" fill="url(#vent)"/>
+ <rect x="5" y="65" width="14" height="20" rx="2" fill="#111927"/>
+ <path d="M6 81V68H18V81" fill="#344155"/>
+ <circle cx="12" cy="75" r="2.7" fill="#101827"/><path d="M11 76l2-2 .7 .7-2 2Z" fill="#8494ab"/>
+ <rect width="7" height="2" x="8" y="3" fill="#55f5be" rx="1"/>
+ </g>
+</defs>
+<path d="M18 137L88 108 226 137 159 176Z" fill="#183868" opacity=".13"/>
+<path d="M35 135v9l16 4v-10m94 16v10l14 2 6-3v-11m29-24v12l10-5v-11" fill="#11192a"/>
+<path d="M26 33Q26 29 32 27L83 8Q87 6 93 7L208 23Q214 24 214 30L160 54Z" fill="#586e84"/>
+<path d="M159 48L210 25Q214 24 214 31V128Q214 133 209 135L158 162Z" fill="#21364b"/>
+<path d="M170 58l35-17v75l-35 18Z" fill="url(#vent)" opacity=".65"/>
+<g transform="matrix(1 .16 0 1 26 28)">
+ <rect width="136" height="113" rx="6" fill="#304761"/>
+ <rect x="6" y="6" width="124" height="101" rx="4" fill="#101828"/>
+ <use href="#disk" x="10" y="10"/><use href="#disk" x="36" y="10"/><use href="#disk" x="62" y="10"/><use href="#disk" x="88" y="10"/>
+ <circle cx="121" cy="20" r="4" fill="#659ada"/>
+ <path d="M120 16h2v5h-2Z" fill="#c6e8ff"/>
+ <path d="M119 34h4v2h-4Zm0 6h4v2h-4Zm0 6h4v2h-4Z" fill="#54f2bc"/>
+ <rect x="119" y="86" width="4" height="11" rx="1" fill="#4568bc"/>
+</g></svg>

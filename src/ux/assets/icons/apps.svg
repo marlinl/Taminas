@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <pattern id="fiber" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#67360f" opacity=".11" d="M1 1h3v1H1zM7 7h2v1H7zM0 11h1v1H0z"/>
+      <path fill="#fff" opacity=".19" d="M6 3h2v1H6zM3 8h2v1H3z"/>
+    </pattern>
+  </defs>
+  <path fill="#d49555" d="M10 43L78 10 150 43 150 115 82 151 10 115Z"/>
+  <path fill="#b6733f" d="M82 76L150 43V115L82 151Z"/>
+  <path fill="#f0ba79" d="M10 43L82 76V151L10 115Z"/>
+  <path fill="url(#fiber)" d="M10 43L78 10 150 43V115L82 151 10 115Z"/>
+  <path fill="#f7d298" d="M10 43L78 10 150 43 82 77Z"/>
+  <path fill="#d19b59" d="M43 27L115 61L118 59L46 26Z"/>
+  <path fill="#efb862" d="M36 31L108 65V92L113 87L116 88L120 83L123 84L127 80V54L55 21Z"/>
+  <path fill="#ffe6b2" d="M36 31L108 65L127 54L55 21Z"/>
+  <path fill="#fff2d0" d="M108 24L39 57 54 64 123 31Z"/>
+  <path fill="#ffdda2" d="M39 57V83L44 82 49 86 54 87V64Z"/>
+  <g transform="matrix(1 .49 0 1 16 80)">
+    <rect x="0" y="0" width="42" height="25" rx="2" fill="#fff7e8"/>
+    <rect x="4" y="5" width="15" height="2" rx="0" fill="#705742"/>
+    <rect x="4" y="9" width="26" height="1.5" rx="0" fill="#af9b83"/>
+    <rect x="4" y="13" width="0.8" height="8" rx="0" fill="#504538"/>
+    <rect x="6.5" y="13" width="1.8" height="8" rx="0" fill="#504538"/>
+    <rect x="9" y="13" width="1.3" height="8" rx="0" fill="#504538"/>
+    <rect x="11.5" y="13" width="1" height="8" rx="0" fill="#504538"/>
+    <rect x="14" y="13" width="0.5" height="8" rx="0" fill="#504538"/>
+    <rect x="16.5" y="13" width="0.8" height="8" rx="0" fill="#504538"/>
+    <rect x="19" y="13" width="1.8" height="8" rx="0" fill="#504538"/>
+    <rect x="21.5" y="13" width="1.3" height="8" rx="0" fill="#504538"/>
+    <rect x="24" y="13" width="1" height="8" rx="0" fill="#504538"/>
+    <rect x="26.5" y="13" width="0.5" height="8" rx="0" fill="#504538"/>
+    <rect x="29" y="13" width="0.8" height="8" rx="0" fill="#504538"/>
+    <rect x="31.5" y="13" width="1.8" height="8" rx="0" fill="#504538"/>
+    <rect x="34" y="13" width="1.3" height="8" rx="0" fill="#504538"/>
+    <rect x="36.5" y="13" width="1" height="8" rx="0" fill="#504538"/>
+  </g>
+  <g transform="matrix(1 -.5 0 1 122 106)">
+    <path fill="#79452d" d="M0 0L5-7 10 0H7V8H3V0ZM12 0L17-7 22 0H19V8H15V0ZM0 10H22V13H0Z"/>
+  </g>
+  <path fill="#c18348" d="M10 111L82 147V151L10 115Z"/>
+</svg>

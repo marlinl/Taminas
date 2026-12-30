@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="cut">
+      <rect x="4" y="4" width="56" height="56" rx="14.5"/>
+    </clipPath>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35bf8b"/>
+      <stop offset="55%" stop-color="#1b8e64"/>
+      <stop offset="100%" stop-color="#0e5c3e"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".58"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#032819" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#032819" stop-opacity=".45"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#cut)">
+    <rect x="4" y="4" width="56" height="56" fill="url(#base)"/>
+    <!-- 老坑正阳翠玉内部色根与冰翠纹理 -->
+    <ellipse cx="24" cy="23" rx="21" ry="14" fill="#5ce6b1" opacity=".38" transform="rotate(-20 24 23)"/>
+    <ellipse cx="44" cy="43" rx="19" ry="13" fill="#0a4730" opacity=".42" transform="rotate(-22 44 43)"/>
+    <path d="M8 48C19 40 27 32 37 26C45 21 51 16 58 11" fill="none" stroke="#6bf0bd" stroke-width="4.5" stroke-linecap="round" opacity=".35"/>
+    <path d="M14 56C25 47 34 40 43 32C49 27 54 23 60 19" fill="none" stroke="#083d28" stroke-width="2.6" stroke-linecap="round" opacity=".42"/>
+    <!-- 顶光弧面高光与底部立体暗面 -->
+    <path d="M7 22C13 9 22 6 32 6C42 6 51 9 57 22C49 15 41 13 32 13C23 13 15 15 7 22Z" fill="url(#gloss)"/>
+    <rect x="4" y="38" width="56" height="22" fill="url(#shade)"/>
+    <rect x="4.8" y="4.8" width="54.4" height="54.4" rx="13.8" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.4"/>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+/* Color separates surfaces. Focus rings are reserved for keyboard navigation. */
+nav button img {
+  width: 100%;
+  height: 100%;
+}
+nav button:active {
+  transform: scale(0.94);
+}
+nav button.active:before {
+  background: #ffcf6a;
+}
+nav button.running:not(.active):before {
+  background: #98bbc9;
+}
+.winTitle,
+.wizardBar,
+.focused .winTitle {
+  background: #06587b;
+  color: white;
+  border: 0;
+}
+.window:not(.focused) .winTitle {
+  background: #536f83;
+}
+.wizardBar small,
+.wizardBar svg,
+.winHeading > svg {
+  color: white;
+}
+.window:not(.focused) .controls:not(:hover) {
+  filter: saturate(0.24) brightness(0.95);
+  opacity: 0.78;
+}
+.action,
+select,
+footer button:not(.primary) {
+  background: #e6eff5;
+  border: 0;
+  color: #1c506a;
+  border-radius: 7px;
+}
+.action:hover,
+select:hover,
+footer button:not(.primary):hover {
+  background: #d3e6ef;
+}
+.wizard footer button {
+  min-height: 42px;
+  padding: 0 15px;
+}
+.action:active,
+.wizard footer button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+article {
+  background: #eaf0f4;
+}
+section,
+dialog {
+  border: 0;
+}
+.device {
+  background: #fff;
+}
+.wizard .disk,
+.wizard input:not([type="checkbox"]) {
+  border: 0;
+  background: #edf2f6;
+}
+.wizard .disk:has(:checked) {
+  background: #d8edf7;
+  color: #074669;
+}
+.wizard .disk:has(:disabled) {
+  background: #f6f7f8;
+}
+.track,
+.task .track {
+  height: 7px;
+  background: #e6eef3;
+}
+:focus-visible {
+  outline: 2px solid #dba849;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .wizard footer button {
+    padding: 0 10px;
+  }
+}

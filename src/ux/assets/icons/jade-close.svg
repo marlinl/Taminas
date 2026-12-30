@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="cut">
+      <rect x="4" y="4" width="56" height="56" rx="14.5"/>
+    </clipPath>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e53d32"/>
+      <stop offset="54%" stop-color="#c3231a"/>
+      <stop offset="100%" stop-color="#88120c"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".62"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d0502" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3d0502" stop-opacity=".46"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#cut)">
+    <rect x="4" y="4" width="56" height="56" fill="url(#base)"/>
+    <!-- 昌化鸡血石天然冻底与大红袍血脉纹 -->
+    <ellipse cx="22" cy="24" rx="22" ry="15" fill="#f54b3f" opacity=".55" transform="rotate(-18 22 24)"/>
+    <ellipse cx="46" cy="42" rx="18" ry="12" fill="#7a100a" opacity=".38" transform="rotate(-24 46 42)"/>
+    <path d="M5 47C15 41 21 34 30 30C39 26 46 18 59 13" fill="none" stroke="#ff6154" stroke-width="5.5" stroke-linecap="round" opacity=".52"/>
+    <path d="M10 55C22 46 29 39 38 35C45 32 51 24 60 20" fill="none" stroke="#700b06" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+    <path d="M8 31C17 29 25 22 35 16C41 12 47 9 54 6" fill="none" stroke="#ff7e73" stroke-width="2" stroke-linecap="round" opacity=".38"/>
+    <!-- 顶光温润弧面高光与底部立体暗面 -->
+    <path d="M7 22C13 9 22 6 32 6C42 6 51 9 57 22C49 15 41 13 32 13C23 13 15 15 7 22Z" fill="url(#gloss)"/>
+    <rect x="4" y="38" width="56" height="22" fill="url(#shade)"/>
+    <rect x="4.8" y="4.8" width="54.4" height="54.4" rx="13.8" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.4"/>
+  </g>
+</svg>

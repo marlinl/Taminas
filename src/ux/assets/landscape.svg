@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#003b65"/><stop offset=".38" stop-color="#006b96"/><stop offset=".7" stop-color="#54aeb1"/><stop offset="1" stop-color="#82bdb9"/></linearGradient>
+ <linearGradient id="hill" x2=".2" y2="1"><stop stop-color="#0d91a3"/><stop offset=".7" stop-color="#014977"/></linearGradient>
+ <linearGradient id="rock" x2=".18" y2="1"><stop stop-color="#056991"/><stop offset="1" stop-color="#002746"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fce6b2"/><stop offset="1" stop-color="#dfa64f"/></linearGradient>
+ <path id="far" d="M-10 369Q110 392 140 421T266 439Q338 426 386 468T580 479Q777 407 900 440T1066 459Q1143 450 1246 367T1383 298Q1480 343 1610 278V1020H-10Z"/>
+ <path id="mid" d="M-10 292C124 283 147 478 313 483S510 618 726 607S1003 482 1140 504S1375 394 1456 402 1560 354 1620 346V1020H-10Z"/>
+ <path id="ridge" d="M-10 512C87 435 161 459 239 542S400 576 515 654 769 745 998 612 1202 583 1321 561 1503 443 1610 461V1010H-10Z"/>
+ <path id="base" d="M-10 611C236 617 183 764 410 755S822 598 986 689 1186 780 1302 688 1514 661 1610 550V1020H-10Z"/>
+ <path id="last" d="M-10 740C185 760 273 958 549 876S725 836 897 878 1111 793 1283 815 1499 753 1610 724V1020H-10Z"/>
+ <path id="cloud" d="M0 0h159c16 0 16-14 0-14h-33c-19 0-18-14-2-14h156m-213 36h147m-20-15h137" fill="none" stroke="#eed09b" stroke-width="1"/>
+ <path id="bird" d="M0 0q11 0 17 7Q22 1 34 4q-11 0-17 7Q11 3 0 0" fill="#ffe7b6"/>
+ <g id="silk" fill="none" stroke="#65b5c3" stroke-width=".8">
+ <use href="#last" y="7"/><use href="#last" y="14"/><use href="#last" y="21"/><use href="#last" y="28"/><use href="#last" y="35"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+<circle cx="1370" cy="243" r="79" fill="url(#gold)"/>
+<circle cx="1370" cy="243" r="88" fill="none" stroke="#ffdb93"/>
+<g opacity=".7"><use href="#cloud" x="1220" y="283"/><use href="#cloud" x="-74" y="235"/><use href="#cloud" x="1405" y="178"/><use href="#cloud" transform="translate(315 152) scale(.5)"/></g>
+<use href="#bird" x="265" y="262"/><use href="#bird" transform="translate(307 243) scale(.65)"/><use href="#bird" transform="translate(251 231) scale(.45)"/>
+<use href="#far" fill="#50a5ad" stroke="#fae0a7"/>
+<use href="#far" y="12" fill="none" stroke="#a8d3bf"/>
+<use href="#mid" fill="url(#hill)" stroke="#f6ce82" stroke-width="1.5"/>
+<g fill="none" stroke="#81cad1" opacity=".5"><use href="#mid" y="8"/><use href="#mid" y="17"/><use href="#mid" y="27"/><use href="#mid" y="38"/><use href="#mid" y="50"/></g>
+<use href="#ridge" fill="#005881" stroke="#a2dad1"/>
+<use href="#base" fill="url(#rock)" stroke="#f6ce82" stroke-width="2"/>
+<use href="#base" y="12" fill="none" stroke="#ccaa70"/>
+<use href="#last" fill="#002f54" stroke="#edc780" stroke-width="2"/>
+<g opacity=".48"><use href="#silk"/><use href="#silk" y="35"/><use href="#silk" y="70"/><use href="#silk" y="105"/><use href="#silk" y="140"/><use href="#silk" y="175"/><use href="#silk" y="210"/><use href="#silk" y="245"/></g>
+</svg>

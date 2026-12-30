@@ -46,7 +46,7 @@ Taminas UX 负责 Web 页面、HTTP 端口和请求路由。Taminas System Servi
 
 | 调用入口 | Services 如何确定操作者 |
 | --- | --- |
-| Web → UX → UDS | UX 转发登录请求和会话凭据。Services 校验凭据、签发和撤销会话令牌，逐请求核验会话与操作权限。仅允许明确列出的发现、配对和登录操作在登录前执行 |
+| Web → UX → UDS | UX 转发登录请求和会话凭据。Services 校验凭据、签发和撤销会话令牌，逐请求核验会话与操作权限。仅允许明确列出的发现、首次设置和登录操作在登录前执行 |
 | SSH → taminasctl → UDS | CLI 以 Administrator 本人运行。建议 Services 在独立的 CLI 流式套接字上通过 [SO_PEERCRED](https://man7.org/linux/man-pages/man7/unix.7.html) 取得连接方 UID，映射本机账号并校验权限。拒绝 UID 0 通过该入口代替管理员，忽略请求自报的身份 |
 
 Services 不因 UDS 对端是 root 就授予管理权限。审计记录实际操作者、入口、操作和结果，不记录密码或令牌。UX 在正常流程中不直接访问密码库或云盘密钥。
@@ -57,7 +57,7 @@ Services 不因 UDS 对端是 root 就授予管理权限。审计记录实际操
 
 管理页和 API 默认使用 HTTP，仅监听管理网卡的局域网 IP 和 TCP 80。首次设置不依赖证书或外网校时。
 
-[Init](docs/boot-and-release.md#init-首次初始化) 通过[本地发现与配对](docs/first-boot.md)确认初始化人，用户指定本地 SSD 主盘（推荐双盘 RAID1，允许单盘，优先 NVMe，排除 HDD，文件系统候选为 [Btrfs 与 XFS](docs/storage-layout.md#主盘文件系统与耐用性)），设置首个 Administrator 的登录名和密码。主盘持久化账号、角色、密码哈希和身份映射，写入完成标记后重启进入正常模式。缺盘、未完成或身份冲突时不得自动接管原有数据或挂载盘上 `/etc`。
+[Init](docs/boot-and-release.md#init-首次初始化) 从[局域网管理入口](docs/first-boot.md)开始，用户指定本地 SSD 主盘（推荐双盘 RAID1，允许单盘，优先 NVMe，排除 HDD，文件系统候选为 [Btrfs 与 XFS](docs/storage-layout.md#主盘文件系统与耐用性)），设置首个 Administrator 的登录名和密码。主盘持久化账号、角色、密码哈希和身份映射，写入完成标记后重启进入正常模式。缺盘、未完成或身份冲突时不得自动接管原有数据或挂载盘上 `/etc`。
 
 ### 无状态 `/etc` 与主盘持久化投影
 
@@ -113,7 +113,7 @@ Shell 直接修改运行状态不会自动更新 Taminas 保存的配置。建�
 
 服务独立构建，发行时再与基础系统组装。详见[开发、构建与发布](docs/development-and-build.md)。
 
-以上是职责规划，当前仓库只包含文档。发布物和本机配置不纳入源码目录。镜像内部文件及内核态、用户态划分见[启动与发行设想](docs/boot-and-release.md)。
+以上是职责规划，当前 `src/ux/` 提供基于模拟数据的界面原型。发布物和本机配置不纳入源码目录。镜像内部文件及内核态、用户态划分见[启动与发行设想](docs/boot-and-release.md)。
 
 ## 附录：早期宿主机 APT 方案对照
 
