@@ -1,16 +1,10 @@
 /* Color separates surfaces. Focus rings are reserved for keyboard navigation. */
 nav button img {
-  width: 100%;
-  height: 100%;
+  width: 88%;
+  height: 88%;
 }
 nav button:active {
   transform: scale(0.94);
-}
-nav button.active:before {
-  background: #ffcf6a;
-}
-nav button.running:not(.active):before {
-  background: #98bbc9;
 }
 .winTitle,
 .wizardBar,

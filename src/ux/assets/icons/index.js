@@ -1,4 +1,5 @@
-import logo from "./taminas.svg";
+import classic from "./taminas.svg";
+import hamster from "./hamster.svg";
 
 const files = import.meta.glob(["./*.svg", "./previous/*.svg"], {
   eager: true,
@@ -16,7 +17,10 @@ const names = {
 let previous = false;
 const source = (symbol, old) =>
   files[`./${old ? "previous/" : ""}${names[symbol]}.svg`];
-export const brand = `<img width="26" height="26" alt="" src="${logo}">Taminas`;
+const brands = { hamster, classic };
+let selectedBrand = "hamster";
+export const brand = (name = selectedBrand) =>
+  `<img class="mark-${name}" alt="" draggable="false" src="${brands[name]}">Taminas`;
 export const dockIcon = (symbol) =>
   `<img alt="" draggable="false" data-symbol="${symbol}" src="${source(symbol, previous)}">`;
 
@@ -32,13 +36,35 @@ export const jadeControl = (kind) =>
 export function compareIcons(pages, symbols) {
   const panel = document.createElement("dialog");
   panel.className = "compare";
-  panel.setAttribute("aria-label", "Dock 图标对比");
+  panel.setAttribute("aria-label", "图标对比");
   panel.innerHTML = `<form method="dialog">
-   <div class="row"><h2>Dock 图标对比</h2><button aria-label="关闭" class="action">关闭</button></div>
+   <div class="row"><h2>系统标志</h2><button aria-label="关闭" class="action">关闭</button></div>
+   <div class="brandOptions">
+    ${Object.keys(brands)
+      .map(
+        (
+          key,
+        ) => `<button type="button" data-brand="${key}" aria-pressed="${key === selectedBrand}">
+    <img class="largeMark" src="${brands[key]}" alt="${key === "hamster" ? "仓鼠" : "几何"}标志">
+    <strong>${brand(key)}</strong></button>`,
+      )
+      .join("")}
+   </div>
+   <h2>Dock 图标</h2>
    <div class="samples"><div class="labels"><span>上一版</span><span>新版</span></div>
    ${[1, 2, 3, 4, 5, 6, 0].map((i) => `<div class="pair"><b>${pages[i]}</b>${[true, false].map((old) => `<img src="${source(symbols[i], old)}" alt="${pages[i]}${old ? "上一版" : "新版"}">`).join("")}</div>`).join("")}</div>
    <div class="versions">${[true, false].map((old) => `<button value="${old ? "old" : "new"}" class="${previous === old ? "primary" : "action"}">${previous === old ? "当前使用" : "切换到"}${old ? "上一版" : "新版"}</button>`).join("")}</div>
   </form>`;
+  panel.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-brand]");
+    if (!button) return;
+    selectedBrand = button.dataset.brand;
+    document.querySelector("header .brand").innerHTML = brand();
+    document.querySelector('link[rel="icon"]').href = brands[selectedBrand];
+    panel
+      .querySelectorAll("[data-brand]")
+      .forEach((item) => item.setAttribute("aria-pressed", item === button));
+  });
   document.body.append(panel);
   panel.onclose = () => {
     if (panel.returnValue) {

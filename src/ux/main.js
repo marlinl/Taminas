@@ -312,7 +312,7 @@ function render() {
   const init = !["#desktop", "#icons"].includes(location.hash);
   window.onresize = null;
   manager = null;
-  app.innerHTML = `<header>${init ? `<strong>${brand}</strong>` : `<button class="brand" title="显示桌面" data-hide>${brand}</button>`}<span>${init ? "首次设置" : "taminas.local"}</span>
+  app.innerHTML = `<header>${init ? `<strong>${brand()}</strong>` : `<button class="brand" title="显示桌面" data-hide>${brand()}</button>`}<span>${init ? "首次设置" : "taminas.local"}</span>
  <button class="route" data-route>${icon(init ? "Monitor" : "RotateCcw")}${init ? "预览桌面" : "初始化向导"}</button>
  ${init ? "" : `<button data-compare>图标对比</button><button title="系统日志" data-nav="6">${icon("Bell")}</button><button data-nav="0" title="系统设置">${icon("UserRound")}<span>${config?.name || "Administrator"}</span></button>`}
  <time></time></header>

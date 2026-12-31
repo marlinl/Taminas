@@ -13,7 +13,9 @@
 | ![任务](previous/tasks.svg) | <img src="tasks.svg" width="64" alt="任务"> | [tasks.svg](tasks.svg) | 任务中心 | ListChecks |
 | ![日志](previous/logs.svg) | <img src="logs.svg" width="64" alt="日志"> | [logs.svg](logs.svg) | 系统日志 | ScrollText |
 | ![设置](previous/settings.svg) | <img src="settings.svg" width="64" alt="设置"> | [settings.svg](settings.svg) | 系统设置 | Settings |
-| — | ![标志](taminas.svg) | [taminas.svg](taminas.svg) | 桌面和首次设置顶栏 | brand |
+| ![几何标志](taminas.svg) | <img src="hamster.svg" width="64" alt="仓鼠标志"> | [hamster.svg](hamster.svg) · [taminas.svg](taminas.svg) | 桌面与首次设置顶栏、浏览器标签页 | brand |
+
+2026-12-31 · 仓鼠候选稿基于仓库根目录的用户原画 `taminas_logo_mascot_1798522931687.jpg` 单独绘制，保留卷毛、腮红和瓜子。通过 `/#icons` 可切换系统标志，独立于 Dock 版本选择。刷新恢复仓鼠稿。
 
 ## 窗口控制（三古玉方印）
 
@@ -26,5 +28,5 @@
 | <img src="jade-maximize.svg" width="32" alt="最大化 · 老坑正阳翠"> | [jade-maximize.svg](jade-maximize.svg) | 老坑正阳翠玉（饱满冰翠色根） | 窗口左上第 3 枚 · 最大化 / 还原 | maximize |
 
 - **通用控件**　[controls.js](controls.js) 集中引用 [Lucide](https://lucide.dev/) 的对话框、表单与状态线条图标，安装版本见 [package-lock.json](../../package-lock.json)。窗口左上角三古玉方印与 Dock 自绘图标均在当前目录独立维护。
-- **其他自绘素材**　[设备插画](../nas.svg) 用于系统设置，[桌面壁纸](../landscape.svg) 用于桌面和首次设置。
+- **其他自绘素材**　[设备插画](../nas.svg) 用于系统设置，[山水壁纸](../landscape.svg) 保留为历史素材。桌面和首次设置默认使用纯浅色背景。
 - **来源**　2026-12-30 从原型的 dock.js 和 main.js 拆出自绘图形。以后可按文件路径查看 Git 历史。视觉参考统一记录在 [UX 意图](../../../../design/ux.md)。

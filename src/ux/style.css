@@ -362,12 +362,15 @@ dialog::backdrop {
 }
 :root {
   --bar: 46px;
-  --side: 96px;
+  --side: 99px;
+  --celadon: #c8e1e3;
+  --glaze: #f4faf9;
+  --glaze-edge: #afd0d4;
   --ink: #003655;
   --gold: #f6cf89;
 }
 body {
-  background: #00537a url("./assets/landscape.svg") center / 100% 100% no-repeat;
+  background: #edf2f6;
   height: 100dvh;
   overflow: hidden;
 }
@@ -409,61 +412,74 @@ time {
 nav {
   position: fixed;
   z-index: 2;
-  left: 16px;
+  left: 15px;
   top: calc(50% + var(--bar) / 2);
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   padding: 10px;
-  background: #002f4d;
-  border: 0;
-  border-radius: 21px;
+  background: var(--celadon);
+  box-shadow:
+    inset 0 0 0 1px #bcd9dc,
+    0 2px 0 #b2cfd3;
+  border-radius: 24px;
   max-height: calc(100dvh - var(--bar) - 20px);
   overflow: auto;
   scrollbar-width: none;
 }
 nav button {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   flex: none;
   position: relative;
-  border-radius: 13px;
+  border-radius: 28%;
   justify-content: center;
-  transition: transform 0.14s ease;
+  background: var(--glaze);
+  box-shadow: 0 1px 0 1px var(--glaze-edge);
+  transition:
+    transform 0.14s ease,
+    background-color 0.14s ease;
 }
 nav button:last-child {
-  margin-top: 9px;
+  margin-top: 11px;
 }
 nav button:last-child:after {
   content: "";
   position: absolute;
   top: -10px;
-  width: 100%;
+  width: 84%;
   height: 1px;
-  background: #416883;
+  background: #96bec4;
 }
 nav button:hover,
 nav button:focus-visible {
-  transform: scale(1.08);
+  transform: scale(1.06);
+  background: #fff;
 }
-
+nav button.active {
+  background: #fff;
+  box-shadow: 0 0 0 2px #468799;
+}
 nav button.running:before {
   content: "";
   position: absolute;
-  left: -6px;
+  left: -7px;
   top: calc(50% - 2px);
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #ffdb9b;
+  background: #508590;
+}
+nav button.active:before {
+  background: #00577a;
 }
 .signature {
   position: fixed;
   right: 20px;
   bottom: 13px;
-  color: #c2d9e2;
+  color: #5e7385;
   font-size: 12px;
   pointer-events: none;
 }
@@ -477,7 +493,7 @@ nav button.running:before {
   background: white;
   border-radius: 13px;
   overflow: hidden;
-  box-shadow: 0 7px 0 #01264436;
+  box-shadow: 0 3px 0 #01264414;
   display: flex;
   flex-direction: column;
 }
@@ -903,10 +919,6 @@ footer {
   margin-bottom: 18px;
 }
 @media (max-width: 720px) {
-  body {
-    background-size: 1500px 100%;
-    background-position: 42% 50%;
-  }
   header {
     gap: 12px;
     padding: 0 12px;
@@ -951,8 +963,8 @@ footer {
     border-radius: 18px;
   }
   nav button {
-    width: min(10.7vw, 42px);
-    height: min(10.7vw, 42px);
+    width: min(calc((100vw - 78px) / 7), 42px);
+    height: min(calc((100vw - 78px) / 7), 42px);
     border-radius: 11px;
   }
   nav button:last-child {
@@ -966,7 +978,7 @@ footer {
   }
   nav button.running:before {
     top: auto;
-    bottom: -8px;
+    bottom: -7px;
     left: calc(50% - 2px);
   }
 
@@ -1003,14 +1015,18 @@ dialog.compare {
   align-items: end;
   gap: 6px;
   margin: 20px 0;
-  background: #002f4d;
-  color: #d2e7f5;
+  background: var(--celadon);
+  color: #244e5b;
   padding: 20px 12px;
   border-radius: 13px;
 }
 .samples img {
   width: 100%;
   max-width: 124px;
+  background: var(--glaze);
+  padding: 6%;
+  border-radius: 28%;
+  box-shadow: 0 1px 0 1px var(--glaze-edge);
 }
 .labels,
 .pair {
@@ -1023,7 +1039,7 @@ dialog.compare {
 }
 .labels {
   grid-template-rows: repeat(2, min(11vw, 120px));
-  color: #f7d290;
+  color: #345f6d;
 }
 .versions {
   display: flex;
@@ -1065,5 +1081,77 @@ dialog.compare {
   header:has([data-compare]) {
     gap: 8px;
     padding: 0 8px;
+  }
+}
+.mark-hamster {
+  width: clamp(24px, 2.2vw, 26px);
+  height: auto;
+}
+.mark-classic {
+  width: 26px;
+  height: 26px;
+}
+.brandOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 15px 0 22px;
+}
+.brandOptions button {
+  position: relative;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eef3f7;
+  gap: 0;
+}
+.brandOptions button:hover {
+  background: #e2edf3;
+}
+.brandOptions button[aria-pressed="true"]:after {
+  content: "使用中";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: #d4eee8;
+  color: #116550;
+  border-radius: 12px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.largeMark {
+  width: 128px;
+  height: 128px;
+  margin: 8px auto;
+}
+.brandOptions strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: white;
+  background: #002f4d;
+  width: 100%;
+  height: var(--bar);
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+@media (max-width: 720px) {
+  .largeMark {
+    width: 90px;
+    height: 90px;
+    margin: 30px 0 6px;
+  }
+  .brandOptions button[aria-pressed="true"]:after {
+    top: 5px;
+    right: 5px;
+  }
+}
+@media (max-width: 370px) {
+  header:has([data-compare]) .route svg {
+    display: none;
+  }
+  header:has([data-compare]) {
+    font-size: 12px;
   }
 }
